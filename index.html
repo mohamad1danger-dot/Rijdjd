@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دارک بات | فروشگاه ربات</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary-bg: #0d0d0d;
+  --card-bg: #1a1a1a;
+  --accent: #ff5722;
+  --accent-blue: #2196f3;
+  --accent-green: #4CAF50;
+  --accent-purple: #9C27B0;
+  --accent-gold: #FFD700;
+  --text: #fff;
+  --text-secondary: #ccc;
+  --success: #4CAF50;
+  --error: #f44336;
+  --warning: #ff9800;
+  --neon-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px var(--accent), 0 0 20px var(--accent);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Almarai', Tahoma, sans-serif;background:var(--primary-bg);color:var(--text);text-align:center;line-height:1.6;padding:0;overflow-x:hidden;}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="rgba(255,87,34,0.05)" width="10" height="10"/></svg>');z-index:-1;}
+
+/* انیمیشن‌ها */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 5px var(--accent); }
+  50% { box-shadow: 0 0 20px var(--accent); }
+  100% { box-shadow: 0 0 5px var(--accent); }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* استایل‌های اصلی */
+header{
+  background: linear-gradient(to right, #ff5722, #ff8a65);
+  padding: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(255,87,34,0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255,255,255,0.1),
+    rgba(255,255,255,0.01)
+  );
+  transform: rotate(30deg);
+  pointer-events: none;
+}
+
+button{
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px;
+  transition: all 0.3s ease;
+  font-family: 'Almarai', sans-serif;
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.5s;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover{
+  opacity:0.9;
+  transform:translateY(-2px);
+}
+
+.container{
+  max-width:500px;
+  margin:20px auto;
+  padding:0 15px;
+}
+
+.card{
+  background:var(--card-bg);
+  padding:25px;
+  border-radius:12px;
+  margin-bottom:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+  animation: slideIn 0.5s ease-out;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--accent), var(--accent-purple));
+}
+
+.bot-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, select, textarea{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #444;
+  background:#222;
+  color:var(--text);
+  font-family: 'Almarai', sans-serif;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow: 0 0 10px rgba(255,87,34,0.3);
+}
+
+.card-info{
+  background:#2a2a2a;
+  padding:15px;
+  border-radius:8px;
+  margin:15px 0;
+  font-family:monospace;
+  font-size:14px;
+  text-align:left;
+  direction:ltr;
+  overflow-x:auto;
+}
+
+.hidden{
+  display:none;
+}
+
+.status-badge{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:15px;
+  font-size:12px;
+  margin:5px 0;
+}
+
+.status-pending{background:var(--warning);color:#333;}
+.status-approved{background:var(--success);color:#fff;}
+.status-rejected{background:var(--error);color:#fff;}
+.status-waiting{background:#607d8b;color:#fff;}
+
+.robika-btn{
+  background:var(--accent);
+  color:#fff;
+  box-shadow: 0 0 10px rgba(255,87,34,0.5);
+}
+
+.telegram-btn{
+  background:var(--accent-blue);
+  color:#fff;
+  box-shadow: 0 0 10px rgba(33,150,243,0.5);
+}
+
+.war-btn{
+  background:var(--accent-purple);
+  color:#fff;
+  box-shadow: 0 0 10px rgba(156,39,176,0.5);
+}
+
+.ai-btn{
+  background:var(--accent-gold);
+  color:#333;
+  box-shadow: 0 0 10px rgba(255,215,0,0.5);
+}
+
+.plan-btn{
+  background:#333;
+  color:#fff;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-btn{
+  background:var(--accent-green);
+  color:#fff;
+  box-shadow: 0 0 10px rgba(76,175,80,0.5);
+}
+
+.status-btn{
+  background:var(--accent-blue);
+  color:#fff;
+}
+
+.back-btn{
+  background:transparent;
+  color:var(--text-secondary);
+  border:1px solid var(--text-secondary);
+}
+
+.activation-btn{
+  background:#8a2be2;
+  color:#fff;
+  box-shadow: 0 0 10px rgba(138,43,226,0.5);
+}
+
+.payment-info{
+  background:#2a2a2a;
+  padding:15px;
+  border-radius:8px;
+  margin:15px 0;
+  text-align:center;
+}
+
+.payment-info h3{
+  color:var(--accent);
+  margin-bottom:10px;
+}
+
+.bank-card{
+  background:linear-gradient(45deg, #3a7bd5, #00d2ff);
+  color:white;
+  padding:15px;
+  border-radius:8px;
+  margin:10px 0;
+  font-family:monospace;
+  text-align:center;
+  position: relative;
+  overflow: hidden;
+  animation: glow 2s infinite;
+}
+
+.bank-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="rgba(255,255,255,0.05)" width="20" height="20"/></svg>');
+  z-index: 0;
+}
+
+.upload-area{
+  border:2px dashed #666;
+  padding:20px;
+  border-radius:8px;
+  margin:15px 0;
+  cursor:pointer;
+  transition:all 0.3s ease;
+  position: relative;
+}
+
+.upload-area:hover{
+  border-color:var(--accent);
+  box-shadow: 0 0 15px rgba(255,87,34,0.2);
+}
+
+.upload-area i{
+  font-size:40px;
+  color:#666;
+  margin-bottom:10px;
+}
+
+.upload-area p{
+  margin:5px 0;
+}
+
+#uploaded-file{
+  display:none;
+}
+
+.file-preview{
+  margin-top:10px;
+  max-width:100%;
+  max-height:200px;
+  border-radius:8px;
+}
+
+.loading{
+  display:inline-block;
+  width:20px;
+  height:20px;
+  border:3px solid rgba(255,255,255,0.3);
+  border-radius:50%;
+  border-top-color:#fff;
+  animation:spin 1s ease-in-out infinite;
+}
+
+.notification{
+  position:fixed;
+  top:20px;
+  right:20px;
+  padding:15px;
+  border-radius:8px;
+  color:white;
+  z-index:1000;
+  display:none;
+  animation:fadeIn 0.5s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.notification.success{background:var(--success);}
+.notification.error{background:var(--error);}
+
+.support-section{
+  background:#2a2a2a;
+  padding:15px;
+  border-radius:8px;
+  margin:15px 0;
+  display:none;
+  border: 1px solid rgba(255,87,34,0.3);
+  box-shadow: 0 0 15px rgba(255,87,34,0.1);
+}
+
+.support-section a{
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.support-contact{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:10px 0;
+}
+
+.support-contact i{
+  font-size:24px;
+  margin-left:10px;
+  color:var(--accent);
+}
+
+.license-input{
+  margin:15px 0;
+}
+
+.license-message{
+  background:var(--accent-green);
+  padding:10px;
+  border-radius:8px;
+  margin:15px 0;
+  display:none;
+}
+
+.rubika-label{
+  font-size:12px;
+  color:var(--text-secondary);
+  margin-top:5px;
+}
+
+.crypto-payment {
+  background: linear-gradient(45deg, #1a1a2e, #16213e);
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.crypto-options {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.crypto-option {
+  background: rgba(255,255,255,0.1);
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.crypto-option:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-3px);
+}
+
+.affiliate-section {
+  background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+  padding: 15px;
+  border-radius: 8px;
+  margin: 20px 0;
+  border: 1px solid rgba(255,87,34,0.3);
+}
+
+.affiliate-code {
+  background: rgba(255,87,34,0.2);
+  padding: 10px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-family: monospace;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.affiliate-code:hover {
+  background: rgba(255,87,34,0.3);
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+}
+
+.stat-item {
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  border-radius: 8px;
+  flex: 1;
+  margin: 0 5px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.floating-icons {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 999;
+}
+
+.floating-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  box-shadow: 0 5px 15px rgba(255,87,34,0.3);
+  cursor: pointer;
+  animation: float 3s ease-in-out infinite;
+}
+
+.floating-icon:nth-child(2) {
+  background: var(--accent-blue);
+  animation-delay: 0.5s;
+}
+
+.floating-icon:nth-child(3) {
+  background: var(--accent-green);
+  animation-delay: 1s;
+}
+
+.floating-icon:nth-child(4) {
+  background: var(--accent-purple);
+  animation-delay: 1.5s;
+}
+
+.ticket-section {
+  background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+  border: 1px solid rgba(33,150,243,0.3);
+  box-shadow: 0 0 15px rgba(33,150,243,0.1);
+}
+
+.ticket-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-section {
+  background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+  border: 1px solid rgba(255,215,0,0.3);
+  box-shadow: 0 0 15px rgba(255,215,0,0.1);
+  text-align: right;
+}
+
+.guide-item {
+  background: rgba(255,255,255,0.05);
+  padding: 10px;
+  border-radius: 8px;
+  margin: 10px 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.guide-item:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.guide-content {
+  display: none;
+  background: rgba(0,0,0,0.2);
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  header{flex-direction:column;padding:15px;}
+  header div{margin-top:10px;}
+  .container{padding:0 10px;}
+  .card{padding:15px;}
+  .stats{flex-direction:column;gap:10px;}
+  .stat-item{margin:5px 0;}
+}
+</style>
+</head>
+<body>
+<header>
+  <span>🔥 دارک بات 🔥</span>
+  <div>
+    <button class="activation-btn" onclick="showBotActivationSection()"><i class="fas fa-robot"></i> فعال‌سازی ربات</button>
+    <button class="status-btn" onclick="showStatusCheck()"><i class="fas fa-search"></i> پیگیری وضعیت</button>
+    <button class="admin-btn" onclick="showAdminLogin()"><i class="fas fa-user-cog"></i> ادمین</button>
+  </div>
+</header>
+<div class="container">
+  <!-- آمار و ارقام -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-number" id="total-users">1,245</div>
+      <div>کاربر فعال</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="total-sales">892</div>
+      <div>فروش موفق</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="satisfaction-rate">98%</div>
+      <div>رضایت کاربران</div>
+    </div>
+  </div>
+
+  <!-- Bot Selection & Plan -->
+  <div class="options" id="options">
+    <div class="card">
+      <h2><i class="fas fa-robot"></i> انتخاب ربات</h2>
+      <div class="bot-grid">
+        <button class="robika-btn" onclick="selectBot('robika')"><i class="fab fa-rocketchat"></i> ربات مدیریت گروه روبیکا</button>
+        <button class="telegram-btn" onclick="selectBot('telegram')"><i class="fab fa-telegram"></i> ربات مدیریت گروه تلگرام</button>
+        <button class="war-btn" onclick="selectBot('war')"><i class="fas fa-fighter-jet"></i> ربات جنگ جهانی</button>
+        <button class="ai-btn" onclick="selectBot('ai')"><i class="fas fa-brain"></i> ربات هوش مصنوعی</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plan Selection -->
+  <div class="plans hidden" id="plans">
+    <div class="card">
+      <h2><i class="fas fa-tags"></i> انتخاب پلن</h2>
+      <div id="plan-options"></div>
+      <button class="back-btn" onclick="goBack('plans','options')"><i class="fas fa-arrow-right"></i> بازگشت</button>
+    </div>
+  </div>
+
+  <!-- Payment Information -->
+  <div class="payment-info hidden" id="payment-info">
+    <div class="card">
+      <h2><i class="fas fa-money-bill-wave"></i> روش پرداخت</h2>
+      
+      <div class="bank-card">
+        <h3>شماره کارت برای پرداخت</h3>
+        <p id="bank-card-number">5022-2915-8551-0686</p>
+        <p id="bank-name">به نام محمد طاها موسایی</p>
+        <p>مبلغ قابل پرداخت: <span id="payment-amount"></span> تومان</p>
+      </div>
+      
+      <div class="crypto-payment">
+        <h3><i class="fab fa-bitcoin"></i> پرداخت ارزی</h3>
+        <p>پرداخت با ارزهای دیجیتال (بیت‌کوین، اتریوم، تتر)</p>
+        <div class="crypto-options">
+          <div class="crypto-option" onclick="showCryptoAddress('bitcoin')">
+            <i class="fab fa-bitcoin"></i>
+            <div>بیت‌کوین</div>
+          </div>
+          <div class="crypto-option" onclick="showCryptoAddress('ethereum')">
+            <i class="fab fa-ethereum"></i>
+            <div>اتریوم</div>
+          </div>
+          <div class="crypto-option" onclick="showCryptoAddress('tether')">
+            <i class="fas fa-dollar-sign"></i>
+            <div>تتر</div>
+          </div>
+        </div>
+        <div id="crypto-address" class="card-info hidden"></div>
+      </div>
+      
+      <button class="robika-btn" onclick="showPaymentForm()"><i class="fas fa-check"></i> پرداخت کردم</button>
+      <button class="back-btn" onclick="goBack('payment-info','plans')"><i class="fas fa-arrow-right"></i> بازگشت</button>
+    </div>
+  </div>
+
+  <!-- Payment Method -->
+  <div class="payment-method hidden" id="payment-method">
+    <div class="card">
+      <h2><i class="fas fa-receipt"></i> ارسال فیش پرداخت</h2>
+      <input type="text" id="phone" placeholder="شماره تلفن">
+      <input type="text" id="name" placeholder="نام کامل">
+      
+      <div class="upload-area" id="receipt-upload" onclick="document.getElementById('uploaded-file').click()">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p>برای آپلود فیش پرداخت کلیک کنید</p>
+        <p class="text-secondary">(فرمت‌های مجاز: JPG, PNG, PDF - حداکثر 5MB)</p>
+      </div>
+      <input type="file" id="uploaded-file" accept=".jpg,.jpeg,.png,.pdf" onchange="handleFileUpload(this)">
+      <div id="file-preview-container"></div>
+      
+      <button class="robika-btn" onclick="submitPayment()"><i class="fas fa-paper-plane"></i> ارسال برای تایید</button>
+      <button class="back-btn" onclick="goBack('payment-method','payment-info')"><i class="fas fa-arrow-right"></i> بازگشت</button>
+    </div>
+  </div>
+
+  <!-- Verification -->
+  <div class="verification hidden" id="verification">
+    <div class="card">
+      <h2><i class="fas fa-check-circle"></i> پرداخت شما ثبت شد</h2>
+      <p>بعد از تایید ادمین، کد اشتراک برای شما نمایش داده می‌شود.</p>
+      <p>وضعیت: <span class="status-badge status-waiting">در انتظار تایید</span></p>
+      
+      <div class="support-section">
+        <h3><i class="fas fa-headset"></i> پشتیبانی</h3>
+        <p>برای دریافت ربات و راهنمایی بیشتر با پشتیبانی تماس بگیرید:</p>
+        <div class="support-contact">
+          <i class="fas fa-phone"></i>
+          <span>09910762150</span>
+        </div>
+        <div class="support-contact">
+          <i class="fab fa-telegram"></i>
+          <span>@GodtahaA</span>
+          <div class="rubika-label">روبیکا</div>
+        </div>
+      </div>
+      
+      <div class="affiliate-section">
+        <h3><i class="fas fa-users"></i> سیستم همکاری در فروش</h3>
+        <p>با معرفی ما به دیگران، تا 20% از خریدهایشان کمیسیون دریافت کنید!</p>
+        <div class="affiliate-code" onclick="copyAffiliateCode()">
+          کد معرف: DARKBOT-<span id="user-id">1234</span>
+          <span id="copy-text">(کلیک برای کپی)</span>
+        </div>
+      </div>
+      
+      <button class="back-btn" onclick="goToMain()"><i class="fas fa-home"></i> بازگشت به صفحه اصلی</button>
+    </div>
+  </div>
+
+  <!-- Status Check -->
+  <div class="status-check hidden" id="status-check">
+    <div class="card">
+      <h2><i class="fas fa-search"></i> پیگیری وضعیت پرداخت</h2>
+      <input type="text" id="status-phone" placeholder="شماره تلفن خود را وارد کنید">
+      <button class="status-btn" onclick="checkStatus()"><i class="fas fa-search"></i> بررسی وضعیت</button>
+      <div id="status-result"></div>
+      <button class="back-btn" onclick="goToMain()"><i class="fas fa-home"></i> بازگشت به صفحه اصلی</button>
+    </div>
+  </div>
+
+  <!-- Admin Login -->
+  <div class="admin-login hidden" id="admin-login">
+    <div class="card">
+      <h2><i class="fas fa-user-cog"></i> ورود ادمین</h2>
+      <input type="text" id="admin-phone" placeholder="شماره ادمین">
+      <input type="password" id="admin-password" placeholder="رمز عبور">
+      <button class="admin-btn" onclick="adminLogin()"><i class="fas fa-sign-in-alt"></i> ورود</button>
+      <button class="back-btn" onclick="goToMain()"><i class="fas fa-home"></i> بازگشت</button>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="admin-panel hidden" id="admin-panel">
+    <div class="card">
+      <h2><i class="fas fa-cogs"></i> پنل مدیریت</h2>
+      <div id="pending-payments"></div>
+      <button class="back-btn" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+    </div>
+  </div>
+
+  <!-- Bot Activation Section -->
+  <div class="bot-activation hidden" id="bot-activation">
+    <div class="card">
+      <h2><i class="fas fa-key"></i> فعال‌سازی ربات</h2>
+      <select id="activation-bot-select">
+        <option value="">انتخاب ربات</option>
+        <option value="robika">ربات مدیریت گروه روبیکا</option>
+        <option value="telegram">ربات مدیریت گروه تلگرام</option>
+        <option value="war">ربات جنگ جهانی</option>
+        <option value="ai">ربات هوش مصنوعی</option>
+      </select>
+      
+      <div class="license-input">
+        <input type="text" id="license-key" placeholder="کد لایسنس خود را وارد کنید">
+        <button class="robika-btn" onclick="validateLicense()"><i class="fas fa-check"></i> تایید کد</button>
+      </div>
+      
+      <div id="activation-code-box" class="card-info hidden"></div>
+      
+      <div id="support-message" class="support-section">
+        <h3><i class="fas fa-headset"></i> پشتیبانی</h3>
+        <p>برای دریافت ربات و راهنمایی بیشتر با پشتیبانی تماس بگیرید:</p>
+        <div class="support-contact">
+          <i class="fas fa-phone"></i>
+          <span>09910762150</span>
+        </div>
+        <div class="support-contact">
+          <i class="fab fa-telegram"></i>
+          <span>@GodtahaA</span>
+          <div class="rubika-label">روبیکا</div>
+        </div>
+      </div>
+      
+      <button class="back-btn" onclick="goToMain()"><i class="fas fa-home"></i> بازگشت به صفحه اصلی</button>
+    </div>
+  </div>
+
+  <!-- راهنمای سایت -->
+  <div class="guide-section">
+    <h2><i class="fas fa-question-circle"></i> راهنمای سایت</h2>
+    
+    <div class="guide-item" onclick="toggleGuide('guide1')">
+      <h3><i class="fas fa-shopping-cart"></i> چگونه خرید کنم؟</h3>
+      <div id="guide1" class="guide-content">
+        <p>1. نوع ربات مورد نظر خود را انتخاب کنید</p>
+        <p>2. پلن مناسب را انتخاب نمایید</p>
+        <p>3. مبلغ را به شماره کارت ارائه شده واریز کنید</p>
+        <p>4. فیش پرداخت را آپلود نمایید</p>
+        <p>5. منتظر تایید ادمین باشید</p>
+      </div>
+    </div>
+    
+    <div class="guide-item" onclick="toggleGuide('guide2')">
+      <h3><i class="fas fa-key"></i> چگونه ربات را فعال کنم؟</h3>
+      <div id="guide2" class="guide-content">
+        <p>1. پس از تایید پرداخت، کد لایسنس برای شما ارسال می‌شود</p>
+        <p>2. به بخش فعال‌سازی ربات مراجعه کنید</p>
+        <p>3. نوع ربات و کد لایسنس را وارد کنید</p>
+        <p>4. با پشتیبانی تماس بگیرید تا ربات را دریافت کنید</p>
+      </div>
+    </div>
+    
+    <div class="guide-item" onclick="toggleGuide('guide3')">
+      <h3><i class="fas fa-hand-holding-usd"></i> سیستم همکاری در فروش</h3>
+      <div id="guide3" class="guide-content">
+        <p>با استفاده از کد معرف خود، دوستانتان را به ما معرفی کنید</p>
+        <p>تا 20% از خریدهایشان به عنوان پاداش دریافت کنید</p>
+        <p>پاداش‌ها به صورت ماهیانه پرداخت می‌شوند</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- آیکون‌های شناور -->
+<div class="floating-icons">
+  <div class="floating-icon" onclick="showSupport()">
+    <i class="fas fa-headset"></i>
+  </div>
+  <div class="floating-icon" onclick="showTicketSection()">
+    <i class="fas fa-ticket-alt"></i>
+  </div>
+  <div class="floating-icon" onclick="showDiscounts()">
+    <i class="fas fa-tag"></i>
+  </div>
+  <div class="floating-icon" onclick="scrollToGuide()">
+    <i class="fas fa-question"></i>
+  </div>
+</div>
+
+<!-- بخش تیکت پشتیبانی -->
+<div id="ticket-section" class="ticket-section hidden">
+  <div class="card">
+    <h2><i class="fas fa-ticket-alt"></i> ارسال تیکت پشتیبانی</h2>
+    <div class="ticket-form">
+      <input type="text" id="ticket-name" placeholder="نام شما">
+      <input type="text" id="ticket-email" placeholder="ایمیل یا شماره تماس">
+      <select id="ticket-subject">
+        <option value="">انتخاب موضوع</option>
+        <option value="payment">مشکل در پرداخت</option>
+        <option value="activation">مشکل در فعال‌سازی</option>
+        <option value="technical">مشکل فنی</option>
+        <option value="other">سایر</option>
+      </select>
+      <textarea id="ticket-message" rows="4" placeholder="پیام خود را بنویسید..."></textarea>
+      <button class="telegram-btn" onclick="submitTicket()"><i class="fas fa-paper-plane"></i> ارسال تیکت</button>
+    </div>
+    <button class="back-btn" onclick="hideTicketSection()"><i class="fas fa-times"></i> بستن</button>
+  </div>
+</div>
+
+<div id="notification" class="notification"></div>
+
+<script>
+let payments = JSON.parse(localStorage.getItem('payments')) || [];
+let adminPhone = "09134145617";
+let adminPassword = "darkbot2023";
+let selectedBot = "";
+let selectedPlan = "";
+let selectedPrice = 0;
+let userPhone = "";
+let userName = "";
+let uploadedFile = null;
+
+// آدرس‌های کیف پول ارزی
+const cryptoAddresses = {
+  bitcoin: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+  ethereum: "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
+  tether: "0x71C7656EC7ab88b098defB751B7401B5f6d8976F"
+};
+
+function hideAllSections(){
+  ['options','plans','payment-info','payment-method','verification','admin-login','admin-panel','status-check','bot-activation'].forEach(id=>{
+    document.getElementById(id).classList.add('hidden');
+  });
+}
+
+function goToMain(){
+  hideAllSections();
+  document.getElementById('options').classList.remove('hidden');
+  // Reset form fields
+  document.getElementById('phone').value = '';
+  document.getElementById('name').value = '';
+  document.getElementById('status-phone').value = '';
+  document.getElementById('admin-phone').value = '';
+  document.getElementById('admin-password').value = '';
+  document.getElementById('file-preview-container').innerHTML = '';
+  document.getElementById('license-key').value = '';
+  document.getElementById('support-message').style.display = 'none';
+  document.getElementById('crypto-address').classList.add('hidden');
+  uploadedFile = null;
+}
+
+function showNotification(message, type) {
+  const notification = document.getElementById('notification');
+  notification.textContent = message;
+  notification.className = `notification ${type}`;
+  notification.style.display = 'block';
+  
+  setTimeout(() => {
+    notification.style.display = 'none';
+  }, 3000);
+}
+
+function selectBot(bot){
+  selectedBot = bot;
+  hideAllSections();
+  document.getElementById('plans').classList.remove('hidden');
+  const planOptions = document.getElementById('plan-options'); 
+  planOptions.innerHTML='';
+  
+  if(bot==='robika'||bot==='telegram'){
+    planOptions.innerHTML=`
+      <button class="plan-btn" onclick="selectPlan('یک ماهه',30000)"><i class="fas fa-calendar
